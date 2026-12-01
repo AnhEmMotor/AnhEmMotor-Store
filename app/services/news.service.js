@@ -5,14 +5,22 @@ function mapNewsSummary(item, defaultContent) {
     : item.date ||
       (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất');
 
+  const excerpt =
+    item.summary ||
+    item.metaDescription ||
+    item.excerpt ||
+    item.shortDescription ||
+    item.description ||
+    '';
+
   return {
     id: item.id,
     title: item.title,
     slug: item.slug,
     image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
     content: defaultContent !== undefined ? item.content || defaultContent : item.content,
-    excerpt:
-      item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
+    summary: excerpt,
+    excerpt,
     category: item.categoryName || item.category?.name || item.category || 'Tin tức',
     createdAt: dateSource || new Date(),
     date: formattedDate,
