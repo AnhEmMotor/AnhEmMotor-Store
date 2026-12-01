@@ -6,6 +6,13 @@ defineProps({
     required: true,
   },
 });
+
+const STATS = [
+  { value: '10+', label: 'Năm kinh nghiệm', delayClass: '' },
+  { value: '1000+', label: 'Khách hàng phục vụ', delayClass: 'reveal-delay-1' },
+  { value: '98%', label: 'Khách hàng hài lòng', delayClass: 'reveal-delay-2' },
+  { value: '100%', label: 'Xe rõ nguồn gốc', delayClass: 'reveal-delay-3' },
+];
 </script>
 
 <template>
@@ -26,14 +33,21 @@ defineProps({
       </h2>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center mb-8">
-        <AboutStatItem value="10+" label="Năm kinh nghiệm" class="reveal-stat" />
-        <AboutStatItem
-          value="1000+"
-          label="Khách hàng phục vụ"
-          class="reveal-stat reveal-delay-1"
-        />
-        <AboutStatItem value="98%" label="Khách hàng hài lòng" class="reveal-stat reveal-delay-2" />
-        <AboutStatItem value="100%" label="Xe rõ nguồn gốc" class="reveal-stat reveal-delay-3" />
+        <div
+          v-for="stat in STATS"
+          :key="stat.label"
+          class="space-y-4 reveal-stat"
+          :class="stat.delayClass"
+        >
+          <div
+            class="text-5xl md:text-7xl font-black text-[#f84a5e] drop-shadow-[0_0_20px_rgba(248,74,94,0.3)]"
+          >
+            {{ stat.value }}
+          </div>
+          <div class="text-gray-400 font-bold uppercase tracking-[0.2em] text-xs">
+            {{ stat.label }}
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">

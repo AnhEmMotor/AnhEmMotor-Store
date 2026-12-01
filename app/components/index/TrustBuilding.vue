@@ -1,7 +1,5 @@
 <script setup>
-import TrustServiceCard from '../ui/TrustServiceCard.vue';
 import TestimonialCard from '../ui/TestimonialCard.vue';
-import ShowroomMap from '../ui/ShowroomMap.vue';
 import { TESTIMONIALS, TRUST_SERVICES } from '@/constants/trust.constant';
 
 const { contact, mapUrl } = useStoreContact();
@@ -36,11 +34,30 @@ const paginatedTestimonials = computed(() => {
           </p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-          <TrustServiceCard
+          <NuxtLink
             v-for="service in TRUST_SERVICES"
             :key="service.title"
-            :service="service"
-          />
+            :to="service.link"
+            class="bg-white p-8 rounded-24 border border-slate-100 shadow-soft hover:shadow-elevated hover:-translate-y-2 transition-all duration-500 group block h-full"
+          >
+            <div
+              class="w-16 h-16 bg-primary/5 text-primary rounded-18 flex items-center justify-center shrink-0 mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500"
+            >
+              <ClientOnly>
+                <Icon :name="service.icon" class="text-3xl" />
+              </ClientOnly>
+            </div>
+            <div class="space-y-3">
+              <h4
+                class="font-bold text-xl text-slate-900 group-hover:text-primary transition-colors"
+              >
+                {{ service.title }}
+              </h4>
+              <p class="text-base text-slate-500 leading-relaxed font-medium">
+                {{ service.desc }}
+              </p>
+            </div>
+          </NuxtLink>
         </div>
       </div>
 
@@ -123,7 +140,24 @@ const paginatedTestimonials = computed(() => {
           <div
             class="relative w-full h-[450px] lg:h-[600px] rounded-[32px] lg:rounded-[50px] overflow-hidden shadow-elevated group bg-white"
           >
-            <ShowroomMap v-if="mapUrl" :showroom="showroom" class="w-full h-full" />
+            <div
+              v-if="mapUrl"
+              class="w-full h-full rounded-[24px] md:rounded-[50px] overflow-hidden border-4 md:border-[10px] border-white shadow-xl md:shadow-[0_50px_100px_-30px_rgba(0,0,0,0.15)] relative"
+            >
+              <Transition name="fade" mode="out-in">
+                <iframe
+                  :key="showroom.city"
+                  :title="`Bản đồ showroom tại ${showroom.city}`"
+                  :src="showroom.map"
+                  width="100%"
+                  height="100%"
+                  style="border: 0"
+                  allowfullscreen
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                />
+              </Transition>
+            </div>
 
             <button
               v-if="!isInfoOpen"

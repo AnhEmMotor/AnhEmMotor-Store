@@ -1,7 +1,6 @@
 <script setup>
 import { useRegisterStore } from '@/stores/register.store';
 
-import RegisterHeader from '@/components/auth/RegisterHeader.vue';
 import RegisterForm from '@/components/auth/RegisterForm.vue';
 
 useSeoMeta({
@@ -15,7 +14,10 @@ const registerStore = useRegisterStore();
 <template>
   <div class="register-container">
     <div class="card">
-      <RegisterHeader />
+      <div class="form-header">
+        <h1>Đăng Ký</h1>
+        <p>Tạo tài khoản để trải nghiệm mua sắm!</p>
+      </div>
 
       <RegisterForm />
 
@@ -44,6 +46,18 @@ const registerStore = useRegisterStore();
   max-width: 400px;
   text-align: center;
   box-sizing: border-box;
+}
+
+.form-header h1 {
+  color: #2c3e50;
+  font-weight: 700;
+  margin-bottom: 5px;
+  font-size: 24px;
+}
+.form-header p {
+  color: #7f8c8d;
+  margin-bottom: 25px;
+  font-size: 14px;
 }
 
 .login-link {
@@ -78,4 +92,3 @@ const registerStore = useRegisterStore();
   }
 }
 </style>
-

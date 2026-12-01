@@ -265,9 +265,7 @@ watch(promotionPage, () => {
       </div>
     </main>
 
-    <PromotionFAQ class="reveal reveal-up" />
-
-    <PromotionShowroom class="reveal reveal-up" />
+    <PromotionBottomSections class="reveal reveal-up" />
 
     <section class="py-16 md:py-24 bg-gray-950 relative overflow-hidden font-['Manrope']">
       <div

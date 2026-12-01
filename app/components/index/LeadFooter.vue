@@ -3,7 +3,6 @@ import { ref, reactive } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import BaseInput from '../ui/BaseInput.vue';
-import LeadFeatureItem from '../ui/LeadFeatureItem.vue';
 import 'vue3-toastify/dist/index.css';
 
 const homeStore = useHomeStore();
@@ -132,9 +131,19 @@ const handleSubmit = async () => {
         <div
           class="mt-12 flex flex-col md:flex-row items-center justify-center gap-10 text-white/40 font-bold text-xs tracking-wider border-t border-white/5 pt-8"
         >
-          <LeadFeatureItem icon="ph:lock-key-bold" text="Bảo mật thông tin 100%" />
+          <div class="flex items-center gap-2">
+            <ClientOnly>
+              <Icon name="ph:lock-key-bold" class="text-red-600" />
+            </ClientOnly>
+            Bảo mật thông tin 100%
+          </div>
           <div class="hidden md:block w-px h-4 bg-white/10" />
-          <LeadFeatureItem icon="ph:headset-bold" text="Tư vấn siêu tốc 24/7" />
+          <div class="flex items-center gap-2">
+            <ClientOnly>
+              <Icon name="ph:headset-bold" class="text-red-600" />
+            </ClientOnly>
+            Tư vấn siêu tốc 24/7
+          </div>
         </div>
       </div>
     </div>

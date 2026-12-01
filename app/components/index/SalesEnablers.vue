@@ -1,5 +1,4 @@
 <script setup>
-import BenefitCard from '../ui/BenefitCard.vue';
 import LoanCalculator from './LoanCalculator.vue';
 import { BENEFITS } from '@/constants/benefit.constant';
 </script>
@@ -33,7 +32,29 @@ import { BENEFITS } from '@/constants/benefit.constant';
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <BenefitCard v-for="benefit in BENEFITS" :key="benefit.title" :benefit="benefit" />
+          <div
+            v-for="benefit in BENEFITS"
+            :key="benefit.title"
+            class="flex items-start gap-4 group"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300"
+            >
+              <ClientOnly>
+                <Icon :name="benefit.icon" class="text-2xl" />
+              </ClientOnly>
+            </div>
+            <div class="space-y-1">
+              <h4
+                class="font-bold text-base text-slate-900 group-hover:text-primary transition-colors"
+              >
+                {{ benefit.title }}
+              </h4>
+              <p class="text-sm text-slate-500 font-medium leading-relaxed">
+                {{ benefit.description }}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div class="pt-4">

@@ -3,8 +3,8 @@ import { onMounted, watch } from 'vue';
 import { useCart } from '~/composables/useCart';
 import { useAuthStore } from '~/stores/auth.store';
 import { useOrderStore } from '~/stores/order.store';
+import { extractApiErrorMessage } from '@/utils/api-error';
 
-import CheckoutCartEmpty from '@/components/checkout/CheckoutCartEmpty.vue';
 import CheckoutShippingForm from '@/components/checkout/CheckoutShippingForm.vue';
 import CheckoutPaymentMethod from '@/components/checkout/CheckoutPaymentMethod.vue';
 import CheckoutOrderSummary from '@/components/checkout/CheckoutOrderSummary.vue';
@@ -67,11 +67,7 @@ const handleCheckout = async () => {
           }
           window.location.href = url;
         } catch (paymentError) {
-          const message =
-            paymentError.response?.data?.errors?.[0]?.message ||
-            paymentError.response?.data?.message ||
-            paymentError.message ||
-            'Không thể mở cổng thanh toán.';
+          const message = extractApiErrorMessage(paymentError, 'Không thể mở cổng thanh toán.');
           instance.$toast.warning(`Đơn hàng đã được tạo nhưng chưa thể thanh toán: ${message}`);
           await navigateTo({
             path: '/payment-unavailable',
@@ -99,7 +95,23 @@ const handleCheckout = async () => {
     />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <ClientOnly>
-        <CheckoutCartEmpty v-if="cartItems.length === 0 && !orderStore.isRedirecting" />
+        <div v-if="cartItems.length === 0 && !orderStore.isRedirecting" class="py-20 text-center">
+          <div
+            class="w-24 h-24 bg-gray-100 text-gray-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-6"
+          >
+            <Icon name="fa6-solid:cart-shopping" />
+          </div>
+          <h2 class="text-2xl font-black text-gray-900 mb-2">Giỏ hàng của bạn đang trống</h2>
+          <p class="text-gray-500 mb-8">
+            Vui lòng thêm sản phẩm vào giỏ hàng trước khi thanh toán.
+          </p>
+          <NuxtLink
+            to="/products"
+            class="inline-flex items-center px-8 py-4 bg-red-600 text-white font-black rounded-2xl hover:bg-red-700 transition-all shadow-lg shadow-red-600/20 uppercase text-sm tracking-widest"
+          >
+            Quay lại mua sắm
+          </NuxtLink>
+        </div>
 
         <div v-else class="flex flex-col lg:flex-row gap-8">
           <div class="flex-1 space-y-6">
