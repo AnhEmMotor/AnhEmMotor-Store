@@ -1,6 +1,7 @@
 <script setup>
 import BaseRangeInput from '../ui/BaseRangeInput.vue';
 import { formatCurrency } from '#imports';
+const { contact } = useStoreContact();
 
 const {
   bikePrice,
@@ -13,7 +14,10 @@ const {
 
 const sendToZalo = () => {
   const message = `Chào AnhEm Motor, tôi cần tư vấn trả góp:\n- Giá xe: ${formatCurrency(bikePrice.value)}\n- Trả trước: ${downPaymentPercent.value}%\n- Thời gian: ${loanTermMonths.value} tháng\n- Trả mỗi tháng: ~${formatCurrency(rawMonthlyPayment.value)}`;
-  window.open(`https://zalo.me/0123456789?text=${encodeURIComponent(message)}`, '_blank');
+  if (!contact.value.zaloUrl) return navigateTo('/support');
+  const url = new URL(contact.value.zaloUrl);
+  url.searchParams.set('text', message);
+  window.open(url.href, '_blank', 'noopener,noreferrer');
 };
 </script>
 
@@ -100,4 +104,3 @@ const sendToZalo = () => {
     </div>
   </div>
 </template>
-

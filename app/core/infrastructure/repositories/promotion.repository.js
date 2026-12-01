@@ -2,7 +2,6 @@ import { promotionData } from '../../../constants/promotion';
 
 export const promotionRepository = {
   async getAllPromotions() {
-    await new Promise((resolve) => setTimeout(resolve, 500));
     return promotionData;
   },
 

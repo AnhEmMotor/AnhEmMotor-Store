@@ -7,6 +7,7 @@ import { toast } from 'vue3-toastify';
 
 const route = useRoute();
 const orderStore = useOrderStore();
+const { contact, phoneHref } = useStoreContact();
 const orderId = computed(() => route.query.id);
 
 if (import.meta.server) {
@@ -606,8 +607,13 @@ const submitInvoiceRequest = async () => {
           </div>
 
           <p class="text-center text-gray-400 text-xs font-medium print-hide">
-            Một email xác nhận đã được gửi đến bạn. Nếu có thắc mắc, vui lòng liên hệ hotline
-            <a href="tel:0901234567" class="text-red-500 font-bold">090 123 4567</a>.
+            Nếu có thắc mắc, vui lòng
+            <a v-if="phoneHref" :href="phoneHref" class="text-red-500 font-bold"
+              >liên hệ {{ contact.phone }}</a
+            >
+            <NuxtLink v-else to="/support" class="text-red-500 font-bold"
+              >gửi yêu cầu hỗ trợ</NuxtLink
+            >.
           </p>
         </div>
 

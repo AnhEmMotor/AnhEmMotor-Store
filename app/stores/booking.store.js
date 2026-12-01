@@ -1,16 +1,13 @@
-export const bookingService = {
-  async createBooking(bookingData) {
-    return await bookingRepository.createBooking({
-      fullName: bookingData.fullName,
-      email: bookingData.email || '',
-      phoneNumber: bookingData.phoneNumber,
-      productVariantId: bookingData.productVariantId,
-      preferredDate: bookingData.preferredDate,
-      note: bookingData.note || '',
-      location: bookingData.location || 'Cửa hàng',
-      bookingType: bookingData.bookingType || 'TestDrive',
-    });
-  },
-};
+import { defineStore } from 'pinia';
 
-export default bookingService;
+export const useBookingStore = defineStore('booking', () => {
+  const service = bookingService;
+
+  const createBooking = async (bookingData) => {
+    return await service.createBooking(bookingData);
+  };
+
+  return {
+    createBooking,
+  };
+});

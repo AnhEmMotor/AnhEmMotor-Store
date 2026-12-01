@@ -378,7 +378,7 @@
 
 <script setup>
 import { ref, reactive, onMounted, computed, watch } from 'vue';
-import productMapper from '~/core/application/mappers/product.mapper';
+import productMapper from '~/mappers/product.mapper';
 
 const route = useRoute();
 const bookingStore = useBookingStore();

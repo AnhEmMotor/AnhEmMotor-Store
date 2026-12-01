@@ -2,14 +2,11 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import layoutService from '@/services/layout.service';
 import layoutMapper from '@/mappers/layout.mapper';
-import { FLOATING_BUTTONS, HERO_BIKE_MODELS } from '@/constants/layout';
 
 export const useLayoutStore = defineStore('layout', () => {
   const navItems = ref([]);
   const footerData = ref(null);
   const isLoading = ref(false);
-  const floatingButtons = ref(FLOATING_BUTTONS);
-  const heroBikeModels = ref(HERO_BIKE_MODELS);
 
   const fetchLayoutData = async () => {
     isLoading.value = true;
@@ -31,8 +28,6 @@ export const useLayoutStore = defineStore('layout', () => {
     navItems,
     footerData,
     isLoading,
-    floatingButtons,
-    heroBikeModels,
     fetchLayoutData,
   };
 });

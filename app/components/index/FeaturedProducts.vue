@@ -2,32 +2,26 @@
 import { useQuery } from '@tanstack/vue-query';
 
 const productStore = useProductStore();
+const categoryStore = useCategoryStore();
+const categoryIds = computed(() => categoryStore.motorcycleCategoryIds.join(','));
 const activeTab = ref('new');
 
 const tabs = [
-  { id: 'new', label: 'Mới nhất', categoryIds: '8' },
-  { id: 'best', label: 'Bán chạy nhất', categoryIds: '8' },
-  { id: 'promo', label: 'Khuyến mãi hot', categoryIds: '8' },
+  { id: 'new', label: 'Mới nhất' },
+  { id: 'best', label: 'Bán chạy nhất' },
+  { id: 'promo', label: 'Khuyến mãi hot' },
 ];
 
-const {
-  data: products,
-  isPending,
-  refetch,
-} = useQuery({
-  queryKey: ['featured-products', activeTab],
+const { data: products, isLoading } = useQuery({
+  queryKey: ['featured-products', activeTab, categoryIds],
+  enabled: computed(() => Boolean(categoryIds.value)),
   queryFn: () => {
-    const tab = tabs.find((t) => t.id === activeTab.value);
     return productStore.getProducts({
       pageSize: 4,
-      categoryIds: tab ? tab.categoryIds : '8',
+      categoryIds: categoryIds.value,
     });
   },
   select: (res) => res.items,
-});
-
-watch(activeTab, () => {
-  refetch();
 });
 
 const handleViewDetail = (product) => {
@@ -62,7 +56,7 @@ const handleViewDetail = (product) => {
 
         <div class="flex items-center gap-4">
           <NuxtLink
-            to="/products?page=1&category_ids=8"
+            :to="categoryStore.motorcycleLink"
             class="px-8 py-4 bg-white hover:bg-slate-900 hover:text-white border border-slate-200 rounded-xl font-bold transition-all shadow-soft whitespace-nowrap flex items-center gap-2"
           >
             Tất cả mẫu xe
@@ -89,7 +83,7 @@ const handleViewDetail = (product) => {
 
       <ClientOnly>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
-          <template v-if="isPending && !products">
+          <template v-if="isLoading && !products">
             <div
               v-for="i in 4"
               :key="i"

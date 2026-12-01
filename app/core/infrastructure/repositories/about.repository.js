@@ -1,5 +1,6 @@
 export const aboutRepository = {
   getAboutContent: async () => {
+    const config = useRuntimeConfig();
     return {
       mission: {
         title: 'Sứ Mệnh Của Chúng Tôi',
@@ -62,8 +63,8 @@ export const aboutRepository = {
         title: 'Liên Hệ Với Chúng Tôi',
         description:
           'Hãy ghé thăm cửa hàng AnhEm Motor để trải nghiệm thực tế và nhận tư vấn chi tiết về chiếc xe phù hợp nhất với bạn. Chúng tôi luôn sẵn sàng hỗ trợ!',
-        hotline: '0901 234 567',
-        email: 'info@anhemmotor.vn',
+        hotline: config.public.contactPhone || '',
+        email: config.public.contactEmail || '',
       },
       video: {
         title: 'Hành Trình AnhEm Motor',
@@ -74,10 +75,12 @@ export const aboutRepository = {
   },
 
   getLocations: async () => {
+    const config = useRuntimeConfig();
+    if (!config.public.contactAddress) return [];
     return [
       {
         title: 'Cơ Sở 2 - TP. Đồng Nai',
-        address: '193 Đỗ Văn Thi, Phường Trấn Biên, TP. Biên Hoà, Tỉnh Đồng Nai',
+        address: config.public.contactAddress,
       },
     ];
   },

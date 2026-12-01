@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { technologyService } from '~/core/application/services/technology.service';
+import { technologyService } from '~/services/technology.service';
 
 definePageMeta({
   layout: 'default',

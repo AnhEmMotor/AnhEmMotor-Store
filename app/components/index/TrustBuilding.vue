@@ -2,7 +2,10 @@
 import TrustServiceCard from '../ui/TrustServiceCard.vue';
 import TestimonialCard from '../ui/TestimonialCard.vue';
 import ShowroomMap from '../ui/ShowroomMap.vue';
-import { SHOWROOMS, TESTIMONIALS, TRUST_SERVICES } from '@/constants/trust.constant';
+import { TESTIMONIALS, TRUST_SERVICES } from '@/constants/trust.constant';
+
+const { contact, mapUrl } = useStoreContact();
+const showroom = computed(() => ({ city: 'AnhEm Motor', map: mapUrl.value }));
 
 const isInfoOpen = ref(false);
 
@@ -69,7 +72,7 @@ const paginatedTestimonials = computed(() => {
                   Địa chỉ Showroom
                 </div>
                 <div class="text-gray-900 font-black text-lg leading-tight">
-                  {{ SHOWROOMS[0].address }}
+                  {{ contact.address }}
                 </div>
               </div>
             </div>
@@ -85,7 +88,7 @@ const paginatedTestimonials = computed(() => {
                   Hotline hỗ trợ 24/7
                 </div>
                 <div class="text-gray-900 font-black text-xl leading-none">
-                  {{ SHOWROOMS[0].phone }}
+                  {{ contact.phone }}
                 </div>
               </div>
             </div>
@@ -120,7 +123,7 @@ const paginatedTestimonials = computed(() => {
           <div
             class="relative w-full h-[450px] lg:h-[600px] rounded-[32px] lg:rounded-[50px] overflow-hidden shadow-elevated group bg-white"
           >
-            <ShowroomMap :showroom="SHOWROOMS[0]" class="w-full h-full" />
+            <ShowroomMap v-if="mapUrl" :showroom="showroom" class="w-full h-full" />
 
             <button
               v-if="!isInfoOpen"
@@ -154,7 +157,7 @@ const paginatedTestimonials = computed(() => {
                     Địa chỉ Showroom
                   </div>
                   <div class="text-gray-900 font-black text-sm leading-tight">
-                    {{ SHOWROOMS[0].address }}
+                    {{ contact.address }}
                   </div>
                 </div>
               </div>
@@ -170,7 +173,7 @@ const paginatedTestimonials = computed(() => {
                     Hotline hỗ trợ 24/7
                   </div>
                   <div class="text-gray-900 font-black text-lg leading-none">
-                    {{ SHOWROOMS[0].phone }}
+                    {{ contact.phone }}
                   </div>
                 </div>
               </div>

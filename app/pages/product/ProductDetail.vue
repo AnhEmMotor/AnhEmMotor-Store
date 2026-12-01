@@ -9,6 +9,7 @@ const route = useRoute();
 const slug = computed(() => route.params.slug);
 const productStore = useProductStore();
 const nuxtApp = useNuxtApp();
+const { contact } = useStoreContact();
 
 const {
   data: detail,
@@ -326,7 +327,8 @@ const isMotorbike = computed(() => {
 });
 
 const openConsultation = () => {
-  window.open('https://zalo.me/your-zalo-id', '_blank');
+  if (!contact.value.zaloUrl) return navigateTo('/support');
+  window.open(contact.value.zaloUrl, '_blank', 'noopener,noreferrer');
 };
 
 const isBookingModalOpen = ref(false);

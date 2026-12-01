@@ -1,6 +1,6 @@
 <script setup>
 import { useAsyncData } from '#imports';
-import { technologyService } from '~/core/application/services/technology.service';
+import { technologyService } from '~/services/technology.service';
 import { toast } from 'vue3-toastify';
 
 const route = useRoute();

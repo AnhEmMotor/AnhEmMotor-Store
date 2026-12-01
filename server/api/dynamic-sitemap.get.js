@@ -1,6 +1,7 @@
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event);
-  const apiUrl = config.internalApiUrlForServer || 'http://localhost:5000';
+  const apiUrl = config.internalApiUrlForServer;
+  if (!apiUrl) return [];
 
   try {
     const response = await $fetch(`${apiUrl}/api/v1/Product/sitemap-slugs`, {
@@ -20,7 +21,7 @@ export default defineEventHandler(async (event) => {
 
     const customPages = [
       { loc: '/bang-gia', changefreq: 'weekly', priority: 0.5 },
-      { loc: '/so-sanh', changefreq: 'weekly', priority: 0.5 },
+      { loc: '/compare', changefreq: 'weekly', priority: 0.5 },
     ];
 
     return [...productEntries, ...customPages];

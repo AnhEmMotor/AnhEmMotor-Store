@@ -1,4 +1,5 @@
 <script setup>
+const { contact, mapUrl } = useStoreContact();
 defineProps({
   locations: {
     type: Array,
@@ -30,9 +31,10 @@ const searchLocation = (address) => {
           class="lg:col-span-8 rounded-[28px] overflow-hidden shadow-2xl h-[400px] md:h-[650px] border-[12px] border-white relative group"
         >
           <iframe
+            v-if="mapUrl"
             id="mapFrame"
             class="w-full h-full border-none grayscale-[0.2] contrast-[1.1] group-hover:grayscale-0 transition-all duration-700"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.15452442564!2d106.8336939!3d10.93762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174df8850f50511%3A0x852d023377c2fbe1!2sFPT%20PolySchool%20%C4%90%C3%B2ng%20Nai%20(%C6%A1%20s%E1%BB%9F%202)!5e0!3m2!1svn!2s!4v1716450000000!5m2!1svn!2s"
+            :src="mapUrl"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -41,8 +43,8 @@ const searchLocation = (address) => {
 
         <div class="lg:col-span-4 space-y-6">
           <AboutLocationInfo
-            address="193 Đỗ Văn Thi, Phường Trấn Biên, TP. Biên Hoà, Tỉnh Đồng Nai"
-            hotline="0901.234.567"
+            :address="contact.address"
+            :hotline="contact.phone"
             @search="searchLocation"
           />
         </div>
@@ -50,4 +52,3 @@ const searchLocation = (address) => {
     </div>
   </section>
 </template>
-

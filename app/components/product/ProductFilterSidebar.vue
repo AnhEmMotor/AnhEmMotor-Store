@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
 import { useQuery } from '@tanstack/vue-query';
-import { STATIC_CATEGORIES } from '~/constants/categories';
 
 const props = defineProps({
   modelValue: {
@@ -13,6 +12,7 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'close']);
 
 const productStore = useProductStore();
+const categoryStore = useCategoryStore();
 const MAX_PRICE = 60000000;
 
 const { data: filterFacetsData } = useQuery({
@@ -313,7 +313,7 @@ const searchArticle = (_event) => {};
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button
-            v-for="cat in STATIC_CATEGORIES"
+            v-for="cat in categoryStore.categories"
             :key="cat.id"
             class="px-3 py-3 text-[11px] font-bold rounded-xl border transition-all duration-300 text-center min-h-[44px]"
             :class="[

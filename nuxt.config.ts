@@ -133,14 +133,18 @@ export default defineNuxtConfig({
           href: 'https://fonts.gstatic.com',
           crossorigin: 'anonymous',
         },
-        {
-          rel: 'preconnect',
-          href: process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT || 'http://localhost:5000',
-        },
-        {
-          rel: 'dns-prefetch',
-          href: process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT || 'http://localhost:5000',
-        },
+        ...(process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT
+          ? [
+              {
+                rel: 'preconnect',
+                href: process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT,
+              },
+              {
+                rel: 'dns-prefetch',
+                href: process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT,
+              },
+            ]
+          : []),
         {
           rel: 'preload',
           as: 'image',
@@ -164,38 +168,34 @@ export default defineNuxtConfig({
     },
   },
   site: {
-    url: 'https://anhemmotor.online',
+    url: process.env.NUXT_PUBLIC_SITE_URL,
     name: 'Anh Em Motor',
     description: 'Chuyên cung cấp xe máy, phụ tùng, phụ kiện chính hãng | AnhEm Motor',
     defaultLocale: 'vi',
     twitterCard: 'summary_large_image',
-    canonical: 'https://anhemmotor.online',
   },
   runtimeConfig: {
     internalApiUrlForServer: process.env.NUXT_INTERNAL_API_URL_FOR_SERVER,
     public: {
       apiUrlForBrowserClient: process.env.NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT,
+      contactPhone: '',
+      contactEmail: '',
+      contactAddress: '',
+      zaloUrl: '',
+      facebookUrl: '',
+      youtubeUrl: '',
+      instagramUrl: '',
+      tiktokUrl: '',
+      reviewVideoUrl: '',
     },
-  },
-  alias: {
-    '@/stores': './app/core/application/stores',
-    '@/services': './app/core/application/services',
-    '@/mappers': './app/core/application/mappers',
-    '@/constants': './app/core/domain/constants',
-    '@/utils': './app/core/domain/utils',
-    '~/stores': './app/core/application/stores',
-    '~/services': './app/core/application/services',
-    '~/mappers': './app/core/application/mappers',
-    '~/constants': './app/core/domain/constants',
-    '~/utils': './app/core/domain/utils',
   },
   imports: {
     dirs: [
-      'core/domain/constants/**',
-      'core/domain/utils/**',
-      'core/application/services/**',
-      'core/application/stores/**',
-      'core/application/mappers/**',
+      'constants/**',
+      'utils/**',
+      'services/**',
+      'stores/**',
+      'mappers/**',
       'core/infrastructure/repositories/**',
       'core/domain/models/**',
     ],

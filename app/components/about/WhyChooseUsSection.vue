@@ -1,4 +1,5 @@
 <script setup>
+const { contact, phoneHref } = useStoreContact();
 defineProps({
   data: {
     type: Object,
@@ -69,10 +70,11 @@ defineProps({
           </p>
           <div class="flex flex-wrap justify-center gap-6">
             <a
-              href="tel:0901234567"
+              v-if="phoneHref"
+              :href="phoneHref"
               class="bg-white text-red-600 px-10 py-4 rounded-[14px] font-black text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl"
             >
-              📞 Gọi ngay: 0901.234.567
+              📞 Gọi ngay: {{ contact.phone }}
             </a>
             <NuxtLink
               to="/support"
@@ -125,7 +127,3 @@ defineProps({
   transition-delay: 0.3s;
 }
 </style>
-
-
-
-

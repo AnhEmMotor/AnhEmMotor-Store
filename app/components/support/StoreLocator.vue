@@ -84,6 +84,7 @@
                 Chỉ đường ngay
               </a>
               <a
+                v-if="store.phone"
                 :href="'tel:' + store.phone"
                 class="px-6 py-4 bg-white border border-gray-200 text-gray-900 rounded-xl text-[11px] font-extrabold uppercase tracking-widest hover:border-red-600 transition-colors flex items-center justify-center"
               >
@@ -99,6 +100,7 @@
           class="w-full h-full bg-gray-100 rounded-[24px] overflow-hidden border-8 border-white shadow-xl relative"
         >
           <iframe
+            v-if="store.mapUrl"
             :src="store.mapUrl"
             width="100%"
             height="100%"
@@ -140,12 +142,12 @@
 </template>
 
 <script setup>
-const store = {
+const { contact, mapUrl } = useStoreContact();
+const store = computed(() => ({
   name: 'Trụ sở chính AnhEm Motor',
-  address: '193 Đỗ Văn Thi, Phường Trấn Biên, TP. Biên Hoà, Tỉnh Đồng Nai',
-  phone: '0901.234.567',
+  address: contact.value.address,
+  phone: contact.value.phone,
   type: 'hq',
-  mapUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.15452442564!2d106.8336939!3d10.93762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174df8850f50511%3A0x852d023377c2fbe1!2sFPT%20PolySchool%20%C4%90%C3%B2ng%20Nai%20(%C6%A1%20s%E1%BB%9F%202)!5e0!3m2!1svn!2s!4v1716450000000!5m2!1svn!2s',
-};
+  mapUrl: mapUrl.value,
+}));
 </script>

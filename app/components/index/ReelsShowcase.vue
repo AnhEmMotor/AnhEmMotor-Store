@@ -6,6 +6,7 @@ import VideoModal from '../ui/VideoModal.vue';
 import { REELS } from '@/constants/reel.constant';
 
 const activeVideo = ref(null);
+const { contact } = useStoreContact();
 const isOpen = ref(false);
 
 const openVideo = (url) => {
@@ -39,7 +40,8 @@ const closeVideo = () => {
         </div>
 
         <NuxtLink
-          to="https://youtube.com/@anhemmotor"
+          v-if="contact.youtubeUrl"
+          :to="contact.youtubeUrl"
           target="_blank"
           class="group flex items-center gap-2 text-slate-900 font-bold hover:text-primary transition-colors pb-2 border-b-2 border-slate-100 hover:border-primary"
         >

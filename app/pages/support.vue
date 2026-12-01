@@ -6,6 +6,7 @@ useSeoMeta({
 });
 
 const contactStore = useContactStore();
+const { contact, phoneHref } = useStoreContact();
 
 const indicators = [
   'Phản hồi trong 15 phút',
@@ -101,7 +102,8 @@ onMounted(() => {
 
             <div class="mt-12 grid grid-cols-2 gap-6 max-w-md">
               <a
-                href="tel:1900xxxx"
+                v-if="phoneHref"
+                :href="phoneHref"
                 class="flex flex-col p-6 bg-gray-50 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:shadow-primary/10 transition-all group border border-gray-100"
               >
                 <Icon
@@ -109,13 +111,15 @@ onMounted(() => {
                   class="text-4xl text-primary group-hover:scale-110 transition-transform mb-6"
                 />
                 <h4 class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 text-gray-400">
-                  Hotline 24/7
+                  Hotline
                 </h4>
-                <p class="text-lg font-black text-gray-900">1900.xxxx</p>
+                <p class="text-lg font-black text-gray-900">{{ contact.phone }}</p>
               </a>
               <a
-                href="https://zalo.me/0123456789"
+                v-if="contact.zaloUrl"
+                :href="contact.zaloUrl"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="flex flex-col p-6 bg-gray-50 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:shadow-primary/10 transition-all group border border-gray-100"
               >
                 <Icon

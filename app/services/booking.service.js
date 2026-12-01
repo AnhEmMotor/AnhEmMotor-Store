@@ -1,7 +1,6 @@
-
-export const createBookingService = (repository) => ({
+export const bookingService = {
   async createBooking(bookingData) {
-    return await repository.createBooking({
+    return await bookingRepository.createBooking({
       fullName: bookingData.fullName,
       email: bookingData.email || '',
       phoneNumber: bookingData.phoneNumber,
@@ -12,6 +11,6 @@ export const createBookingService = (repository) => ({
       bookingType: bookingData.bookingType || 'TestDrive',
     });
   },
-});
+};
 
-export default createBookingService;
+export default bookingService;

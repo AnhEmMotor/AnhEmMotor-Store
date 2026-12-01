@@ -1,12 +1,11 @@
 <script setup>
 import { ref, onMounted, computed, onUnmounted } from 'vue';
-import { storeToRefs } from 'pinia';
-import { useLayoutStore } from '../../stores/layout.store';
 import { useHomeStore } from '../../stores/home.store';
 
-const layoutStore = useLayoutStore();
 const homeStore = useHomeStore();
-const { heroBikeModels: bikeModels } = storeToRefs(layoutStore);
+const bikeModels = computed(() =>
+  homeStore.featuredProducts.map((product) => product.name).filter(Boolean)
+);
 
 const currentBikeModel = ref('');
 let modelIndex = 0;
@@ -139,6 +138,7 @@ const resetTimer = () => {
 
 const typeEffect = () => {
   if (!bikeModels.value || bikeModels.value.length === 0) return;
+  modelIndex %= bikeModels.value.length;
   const currentFullText = bikeModels.value[modelIndex];
 
   if (isDeleting) {

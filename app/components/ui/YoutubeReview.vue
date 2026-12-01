@@ -1,7 +1,7 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
-defineProps({
+const props = defineProps({
   title: {
     type: String,
     default: 'Review',
@@ -20,19 +20,22 @@ defineProps({
   },
   videoUrl: {
     type: String,
-    default: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+    default: '',
   },
   subscribers: {
     type: String,
-    default: '100K+',
+    default: '',
   },
 });
 
 const isVideoPlaying = ref(false);
+const config = useRuntimeConfig();
+const resolvedVideoUrl = computed(() => props.videoUrl || config.public.reviewVideoUrl);
 </script>
 
 <template>
   <div
+    v-if="resolvedVideoUrl"
     class="bg-gray-900 rounded-[40px] p-8 text-white space-y-6 relative overflow-hidden h-full flex flex-col"
   >
     <div class="relative z-10 space-y-2">
@@ -46,7 +49,7 @@ const isVideoPlaying = ref(false);
 
     <div
       class="relative flex-1 bg-black rounded-3xl overflow-hidden group shadow-[0_30px_60px_-15px_rgba(220,38,38,0.3)] min-h-[300px] cursor-pointer"
-      @click="isVideoPlaying = true"
+      @click="isVideoPlaying = Boolean(resolvedVideoUrl)"
     >
       <template v-if="!isVideoPlaying">
         <img
@@ -91,7 +94,7 @@ const isVideoPlaying = ref(false);
         v-else
         width="100%"
         height="100%"
-        :src="videoUrl"
+        :src="resolvedVideoUrl"
         title="YouTube video player"
         frameborder="0"
         allow="
@@ -110,16 +113,20 @@ const isVideoPlaying = ref(false);
     </div>
 
     <div class="pt-2 flex justify-between items-center relative z-10">
-      <div class="space-y-1">
+      <div v-if="subscribers" class="space-y-1">
         <div class="text-lg font-black text-red-600">{{ subscribers }}</div>
         <div class="text-[10px] text-white/60 font-bold uppercase">Subscribers</div>
       </div>
-      <button
+      <a
+        v-if="config.public.youtubeUrl"
+        :href="config.public.youtubeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
         class="px-6 py-3 bg-red-600 rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl shadow-red-600/30 flex items-center gap-2"
       >
         <Icon name="fa6-solid:play" />
         Đăng Ký Ngay
-      </button>
+      </a>
     </div>
 
     <div class="absolute -bottom-10 -right-10 opacity-10">

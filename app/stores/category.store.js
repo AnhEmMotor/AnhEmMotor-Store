@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { categoryService } from '../services/category.service';
 import { categoryMapper } from '../mappers/category.mapper';
 
@@ -10,14 +10,35 @@ export const useCategoryStore = defineStore('category', () => {
   const isLoading = ref(false);
   const error = ref(null);
 
-  const fetchStaticCategories = async () => {
+  const motorcycleCategoryIds = computed(() =>
+    categories.value
+      .filter((category) => ['xe máy', 'xe'].includes(category.name?.toLowerCase()))
+      .map((category) => category.id)
+  );
+  const accessoryCategoryIds = computed(() =>
+    categories.value
+      .filter((category) => ['phụ tùng', 'phụ kiện'].includes(category.name?.toLowerCase()))
+      .map((category) => category.id)
+  );
+  const motorcycleLink = computed(() =>
+    motorcycleCategoryIds.value.length
+      ? `/products?category_ids=${motorcycleCategoryIds.value.join(',')}`
+      : '/products'
+  );
+  const accessoryLink = computed(() =>
+    accessoryCategoryIds.value.length
+      ? `/products?category_ids=${accessoryCategoryIds.value.join(',')}`
+      : '/products'
+  );
+
+  const fetchCategories = async () => {
     isLoading.value = true;
     error.value = null;
     try {
-      const data = await service.getStaticCategories();
-      categories.value = categoryMapper.toUIList(data);
+      const data = await service.getApiCategories({ pageSize: 100 });
+      categories.value = categoryMapper.toUIList(Array.isArray(data) ? data : data?.items || []);
     } catch (err) {
-      error.value = err.message || 'Failed to load static categories';
+      error.value = err.message || 'Failed to load categories';
     } finally {
       isLoading.value = false;
     }
@@ -31,7 +52,11 @@ export const useCategoryStore = defineStore('category', () => {
     categories,
     isLoading,
     error,
-    fetchStaticCategories,
+    fetchCategories,
+    motorcycleCategoryIds,
+    accessoryCategoryIds,
+    motorcycleLink,
+    accessoryLink,
     getProductCategories,
   };
 });

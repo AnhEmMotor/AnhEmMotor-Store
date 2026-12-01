@@ -2,32 +2,53 @@
 import { ref, reactive } from 'vue';
 import { toast } from 'vue3-toastify';
 
-import { BIKE_MODELS } from '../../constants/bike.constant';
+const homeStore = useHomeStore();
+const contactStore = useContactStore();
+const bikeModels = computed(() =>
+  homeStore.featuredProducts.map((product) => product.name).filter(Boolean)
+);
 
 import BaseInput from '../ui/BaseInput.vue';
 import LeadFeatureItem from '../ui/LeadFeatureItem.vue';
 import 'vue3-toastify/dist/index.css';
 
 const leadForm = reactive({
+  fullName: '',
+  email: '',
   phone: '',
   bike: '',
 });
 
 const isSubmitting = ref(false);
 
-const handleSubmit = () => {
+const handleSubmit = async () => {
+  if (isSubmitting.value) return;
   if (!validatePhone(leadForm.phone)) {
     toast.error('Số điện thoại không đúng định dạng Việt Nam!');
     return;
   }
 
   isSubmitting.value = true;
-  setTimeout(() => {
-    toast.success('Cảm ơn bạn! AnhEm Motor sẽ liên hệ tư vấn trong 5 phút nữa.');
-    leadForm.phone = '';
-    leadForm.bike = '';
+  try {
+    const result = await contactStore.submitContact({
+      fullName: leadForm.fullName.trim(),
+      email: leadForm.email.trim(),
+      phone: leadForm.phone,
+      subject: 'Tư vấn mua xe',
+      message: `Tôi cần tư vấn dòng xe: ${leadForm.bike}`,
+    });
+    if (result?.success) {
+      toast.success('Cảm ơn bạn! Yêu cầu tư vấn đã được gửi.');
+      leadForm.phone = '';
+      leadForm.bike = '';
+      leadForm.fullName = '';
+      leadForm.email = '';
+    } else {
+      toast.error(contactStore.statusMessage || 'Không thể gửi yêu cầu. Vui lòng thử lại.');
+    }
+  } finally {
     isSubmitting.value = false;
-  }, 1200);
+  }
 };
 </script>
 
@@ -53,10 +74,27 @@ const handleSubmit = () => {
         </div>
 
         <form
-          class="flex flex-col md:flex-row gap-6 items-end justify-center w-full"
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end w-full"
           @submit.prevent="handleSubmit"
         >
-          <div class="w-full md:w-1/2">
+          <div>
+            <BaseInput
+              v-model="leadForm.fullName"
+              label="Họ và tên"
+              required
+              class="bg-white/5 border-white/10 text-white"
+            />
+          </div>
+          <div>
+            <BaseInput
+              v-model="leadForm.email"
+              label="Email"
+              type="email"
+              required
+              class="bg-white/5 border-white/10 text-white"
+            />
+          </div>
+          <div>
             <BaseInput
               v-model="leadForm.phone"
               label="Số điện thoại"
@@ -67,7 +105,7 @@ const handleSubmit = () => {
             />
           </div>
 
-          <div class="w-full md:w-1/2">
+          <div>
             <BaseInput
               v-model="leadForm.bike"
               label="Dòng xe quan tâm"
@@ -77,7 +115,7 @@ const handleSubmit = () => {
               class="bg-white/5 border-white/10 text-white"
             />
             <datalist id="models">
-              <option v-for="m in BIKE_MODELS" :key="m" :value="m" />
+              <option v-for="m in bikeModels" :key="m" :value="m" />
             </datalist>
           </div>
 
@@ -123,4 +161,3 @@ const handleSubmit = () => {
   opacity: 0;
 }
 </style>
-

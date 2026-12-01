@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import { STATIC_CATEGORIES } from '~/constants/categories';
 
 const route = useRoute();
 const router = useRouter();
@@ -31,19 +30,9 @@ function parseStringArrayQuery(val) {
 const pageMode = computed(() => {
   const ids = parseArrayQuery(route.query.category_ids);
 
-  const categories = Array.isArray(categoryStore.categories) ? categoryStore.categories : [];
-  const xeMayCat = categories.find(
-    (c) => c.name?.toLowerCase() === 'xe máy' || c.name?.toLowerCase() === 'xe'
-  );
-  const xeMayId = xeMayCat ? xeMayCat.id : 8;
-
-  const phuTungCats = categories.filter(
-    (c) => c.name?.toLowerCase() === 'phụ tùng' || c.name?.toLowerCase() === 'phụ kiện'
-  );
-  const phuTungIds = phuTungCats.length > 0 ? phuTungCats.map((c) => c.id) : [12, 13];
-
-  if (ids.includes(xeMayId) && ids.length === 1) return 'motorcycles';
-  if (ids.some((id) => phuTungIds.includes(id))) return 'accessories';
+  if (ids.length && ids.every((id) => categoryStore.motorcycleCategoryIds.includes(id)))
+    return 'motorcycles';
+  if (ids.some((id) => categoryStore.accessoryCategoryIds.includes(id))) return 'accessories';
 
   return 'all';
 });
@@ -144,18 +133,18 @@ const {
 });
 
 watch(
-  () => route.query,
-  (newQuery) => {
+  [() => route.query, () => categoryStore.categories],
+  ([newQuery]) => {
     const query = { ...newQuery };
-    if (query.type === 'xe-may') {
+    if (query.type === 'xe-may' && categoryStore.motorcycleCategoryIds.length) {
       delete query.type;
-      query.category_ids = '8';
+      query.category_ids = categoryStore.motorcycleCategoryIds.join(',');
       router.replace({ query });
       return;
     }
-    if (query.type === 'phu-tung-phu-kien') {
+    if (query.type === 'phu-tung-phu-kien' && categoryStore.accessoryCategoryIds.length) {
       delete query.type;
-      query.category_ids = '12,13';
+      query.category_ids = categoryStore.accessoryCategoryIds.join(',');
       router.replace({ query });
       return;
     }
@@ -335,11 +324,7 @@ const formatVND = (value) => {
               <Icon name="fa6-solid:folder-open" class="text-xs" />
               <span
                 >Danh mục:
-                {{
-                  categoryStore.categories.find((c) => c.id === catId)?.name ||
-                  STATIC_CATEGORIES.find((c) => c.id === catId)?.name ||
-                  catId
-                }}</span
+                {{ categoryStore.categories.find((c) => c.id === catId)?.name || catId }}</span
               >
               <Icon name="fa6-solid:xmark" class="ml-1 opacity-50 group-hover:opacity-100" />
             </button>
@@ -427,4 +412,3 @@ const formatVND = (value) => {
   transform: translateX(-100%);
 }
 </style>
-

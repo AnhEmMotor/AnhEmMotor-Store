@@ -25,7 +25,8 @@ defineProps({
 
         <div class="flex flex-wrap justify-center gap-6 relative z-10">
           <a
-            href="tel:0901234567"
+            v-if="data.hotline"
+            :href="`tel:${data.hotline.replace(/[^\d+]/g, '')}`"
             class="bg-white text-red-600 px-10 py-4 rounded-2xl font-black text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-xl"
           >
             📞 Gọi ngay: {{ data.hotline }}

@@ -440,7 +440,6 @@
 
 <script setup>
 import { ref, onBeforeUnmount, onMounted, watch } from 'vue';
-import { categoryMapper } from '../../mappers/category.mapper';
 import CartPanel from '../cart/CartPanel.vue';
 import QuickActionModal from '../common/QuickActionModal.vue';
 import TestRideForm from '../service/TestRideForm.vue';
@@ -489,10 +488,14 @@ const isRouteActive = (targetPath) => {
     const catIdsList = catIdsStr ? String(catIdsStr).split(',').map(Number) : [];
     const type = route.query.type || '';
 
-    const isXeMay = type === 'xe-may' || (catIdsList.includes(8) && catIdsList.length === 1);
+    const isXeMay =
+      type === 'xe-may' ||
+      (catIdsList.length > 0 &&
+        catIdsList.every((id) => categoryStore.motorcycleCategoryIds.includes(id)));
     const isPhuTungPhuKien =
       type === 'phu-tung-phu-kien' ||
-      (catIdsList.includes(12) && catIdsList.includes(13) && catIdsList.length === 2);
+      (catIdsList.length > 0 &&
+        catIdsList.every((id) => categoryStore.accessoryCategoryIds.includes(id)));
 
     if (targetPath.includes('type=xe-may')) {
       return isXeMay;
@@ -524,21 +527,8 @@ const handleContactSubmit = async (data) => {
 
 const categoryStore = useCategoryStore();
 
-const xeMayLink = computed(() => {
-  const categories = categoryStore.categories || [];
-  const xeMayCat = categories.find(
-    (c) => c.name?.toLowerCase() === 'xe máy' || c.name?.toLowerCase() === 'xe'
-  );
-  return `/products?category_ids=${xeMayCat ? xeMayCat.id : 8}`;
-});
-
-const phuTungLink = computed(() => {
-  const categories = categoryStore.categories || [];
-  const phuTungCats = categories.filter(
-    (c) => c.name?.toLowerCase() === 'phụ tùng' || c.name?.toLowerCase() === 'phụ kiện'
-  );
-  return `/products?category_ids=${phuTungCats.length > 0 ? phuTungCats.map((c) => c.id).join(',') : '12,13'}`;
-});
+const xeMayLink = computed(() => categoryStore.motorcycleLink);
+const phuTungLink = computed(() => categoryStore.accessoryLink);
 
 const navItemsMobile = computed(() => [
   { name: 'TRANG CHỦ', path: '/' },
@@ -583,8 +573,6 @@ if (import.meta.client) {
   onMounted(async () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-    const data = await categoryStore.getProductCategories();
-    categoryStore.categories = categoryMapper.toUIList(data?.items || []);
   });
   onBeforeUnmount(() => {
     window.removeEventListener('scroll', handleScroll);

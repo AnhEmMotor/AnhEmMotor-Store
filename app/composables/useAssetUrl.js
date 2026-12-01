@@ -12,10 +12,10 @@ export const useAssetUrl = (path) => {
   try {
     config = useRuntimeConfig();
   } catch {
-    config = { public: { apiUrlForBrowserClient: 'http://localhost:5000' } };
+    config = {};
   }
 
-  const baseUrl = config.public?.apiUrlForBrowserClient || 'http://localhost:5000';
+  const baseUrl = (config.public?.apiUrlForBrowserClient || '').replace(/\/+$/, '');
   let cleanPath = path.replace(/\\/g, '/');
   cleanPath = cleanPath.startsWith('/') ? cleanPath.substring(1) : cleanPath;
 

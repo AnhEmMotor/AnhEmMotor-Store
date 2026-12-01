@@ -60,6 +60,8 @@ NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT=http://localhost:5000
 NUXT_INTERNAL_API_URL_FOR_SERVER=http://localhost:5000
 ```
 
+Set `NUXT_PUBLIC_SITE_URL` to the public website URL. Contact details and social links are configured with the `NUXT_PUBLIC_CONTACT_*`, `NUXT_PUBLIC_ZALO_URL`, `NUXT_PUBLIC_FACEBOOK_URL`, `NUXT_PUBLIC_YOUTUBE_URL`, `NUXT_PUBLIC_INSTAGRAM_URL`, and `NUXT_PUBLIC_TIKTOK_URL` variables listed in `.env.template`. Set `NUXT_PUBLIC_REVIEW_VIDEO_URL` to the YouTube embed URL for the review player. Unconfigured contact actions are hidden or lead to the support page; no sample phone number is used. Supply these variables to the production server environment as well.
+
 ### Local Development
 
 ```bash
@@ -159,6 +161,8 @@ NUXT_PUBLIC_API_URL_FOR_BROWSER_CLIENT=http://localhost:5000
 # Luôn sử dụng đường link http cho giao tiếp nội bộ server-to-server
 NUXT_INTERNAL_API_URL_FOR_SERVER=http://localhost:5000
 ```
+
+Điền `NUXT_PUBLIC_SITE_URL` và các biến liên hệ, mạng xã hội trong `.env.template` bằng thông tin thực tế, rồi cấu hình tương tự trên môi trường production. Khi chưa cấu hình, nút liên hệ tương ứng sẽ được ẩn hoặc chuyển về trang hỗ trợ. `NUXT_PUBLIC_REVIEW_VIDEO_URL` là URL nhúng YouTube cho video đánh giá.
 
 ### Chạy Local Development
 

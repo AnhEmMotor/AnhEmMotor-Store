@@ -1,9 +1,18 @@
 <script setup>
-defineProps({
+const { contact } = useStoreContact();
+const props = defineProps({
   promotion: {
     type: Object,
     required: true,
   },
+});
+const endDateLabel = computed(() => {
+  const date = new Date(props.promotion.endDate);
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('vi-VN');
+});
+const hasEnded = computed(() => {
+  const date = new Date(props.promotion.endDate);
+  return !Number.isNaN(date.getTime()) && date.getTime() < Date.now();
 });
 </script>
 
@@ -18,34 +27,32 @@ defineProps({
         <div class="space-y-8">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest"
-              >Thời gian còn lại</span
+              >Thời gian áp dụng</span
             >
             <span
               class="text-[10px] font-black text-red-600 uppercase tracking-widest flex items-center gap-2"
             >
               <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-              Đang diễn ra
+              {{ hasEnded ? 'Đã kết thúc' : 'Xem thời hạn ưu đãi' }}
             </span>
           </div>
 
-          <div class="space-y-1 text-center py-4 bg-gray-50 rounded-2xl border border-gray-100">
-            <span class="block text-4xl font-black text-gray-950 tracking-tighter">03:12:45</span>
+          <div
+            v-if="endDateLabel"
+            class="space-y-1 text-center py-4 bg-gray-50 rounded-2xl border border-gray-100"
+          >
+            <span class="block text-4xl font-black text-gray-950 tracking-tighter">{{
+              endDateLabel
+            }}</span>
             <span class="text-[9px] font-black text-gray-400 uppercase tracking-widest"
-              >Ngày : Giờ : Phút</span
+              >Ngày kết thúc</span
             >
           </div>
 
-          <div class="space-y-4">
+          <div v-if="!hasEnded && promotion.remainingSlots != null" class="space-y-4">
             <div class="flex items-center justify-between text-sm">
               <span class="font-bold text-gray-600">Suất ưu đãi còn lại:</span>
-              <span class="font-black text-red-600">{{ promotion.remainingSlots || 0 }}/100</span>
-            </div>
-
-            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
-              <div
-                class="h-full bg-red-600 transition-all duration-1000"
-                :style="{ width: `${(promotion.remainingSlots / 100) * 100}%` }"
-              />
+              <span class="font-black text-red-600">{{ promotion.remainingSlots }}</span>
             </div>
           </div>
 
@@ -82,7 +89,9 @@ defineProps({
             <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">
               Hotline 24/7
             </p>
-            <p class="text-lg font-black tracking-tight">1900 123 456</p>
+            <p v-if="contact.phone" class="text-lg font-black tracking-tight">
+              {{ contact.phone }}
+            </p>
           </div>
         </div>
       </div>

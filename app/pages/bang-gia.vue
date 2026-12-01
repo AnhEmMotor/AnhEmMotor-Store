@@ -2,12 +2,17 @@
 import { ref, onMounted } from 'vue';
 
 const productStore = useProductStore();
+const categoryStore = useCategoryStore();
 const products = ref([]);
 const isLoading = ref(true);
 
 const fetchPriceList = async () => {
   try {
-    const res = await productStore.getProducts({ categoryIds: '8', pageSize: 100 });
+    if (!categoryStore.motorcycleCategoryIds.length) return;
+    const res = await productStore.getProducts({
+      categoryIds: categoryStore.motorcycleCategoryIds.join(','),
+      pageSize: 100,
+    });
     products.value = res.items || [];
   } catch {
   } finally {

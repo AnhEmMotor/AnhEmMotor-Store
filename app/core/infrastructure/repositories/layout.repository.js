@@ -12,27 +12,28 @@ export const layoutRepository = {
   },
 
   async getFooterData() {
+    const config = useRuntimeConfig();
     return {
       contact: {
-        address: '193 Đỗ Văn Thi, Phường Trấn Biên, TP. Biên Hoà, Tỉnh Đồng Nai',
-        phone: '0901.234.567',
-        email: 'anhemmotor@gmail.com',
+        address: config.public.contactAddress || '',
+        phone: config.public.contactPhone || '',
+        email: config.public.contactEmail || '',
         socials: [
-          { name: 'facebook', icon: 'fa6-brands:facebook-f', url: 'https://www.facebook.com' },
-          { name: 'youtube', icon: 'fa6-brands:youtube', url: 'https://www.youtube.com' },
-          { name: 'instagram', icon: 'fa6-brands:instagram', url: 'https://www.instagram.com' },
-          { name: 'tiktok', icon: 'fa6-brands:tiktok', url: 'https://www.tiktok.com' },
-        ],
+          { name: 'facebook', icon: 'fa6-brands:facebook-f', url: config.public.facebookUrl },
+          { name: 'youtube', icon: 'fa6-brands:youtube', url: config.public.youtubeUrl },
+          { name: 'instagram', icon: 'fa6-brands:instagram', url: config.public.instagramUrl },
+          { name: 'tiktok', icon: 'fa6-brands:tiktok', url: config.public.tiktokUrl },
+        ].filter((social) => social.url),
       },
       sections: [
         {
           title: 'Sản Phẩm',
           links: [
-            { name: 'Xe máy Honda', url: '/products?category_ids=8' },
-            { name: 'Xe máy Yamaha', url: '/products?category_ids=8' },
-            { name: 'Xe máy Suzuki', url: '/products?category_ids=8' },
-            { name: 'Xe máy Kawasaki', url: '/products?category_ids=8' },
-            { name: 'Phụ kiện xe máy', url: '/products?category_ids=12,13&page=1' },
+            { name: 'Xe máy Honda', url: '/products?type=xe-may' },
+            { name: 'Xe máy Yamaha', url: '/products?type=xe-may' },
+            { name: 'Xe máy Suzuki', url: '/products?type=xe-may' },
+            { name: 'Xe máy Kawasaki', url: '/products?type=xe-may' },
+            { name: 'Phụ kiện xe máy', url: '/products?type=phu-tung-phu-kien' },
           ],
         },
         {

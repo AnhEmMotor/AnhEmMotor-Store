@@ -13,7 +13,7 @@ export const recruitmentService = {
     return await recruitmentRepository.submitApplication(formData);
   },
 
-  async uploadCv(formData) {
-    return await recruitmentRepository.uploadCv(formData);
+  async uploadCv(file) {
+    return await recruitmentRepository.uploadCv(file);
   },
 };
