@@ -1,3 +1,26 @@
+function mapNewsSummary(item, defaultContent) {
+  const dateSource = item.publishedDate || item.createdAt;
+  const formattedDate = item.publishedDate
+    ? new Date(item.publishedDate).toLocaleDateString('vi-VN')
+    : item.date ||
+      (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất');
+
+  return {
+    id: item.id,
+    title: item.title,
+    slug: item.slug,
+    image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
+    content: defaultContent !== undefined ? item.content || defaultContent : item.content,
+    excerpt:
+      item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
+    category: item.categoryName || item.category?.name || item.category || 'Tin tức',
+    createdAt: dateSource || new Date(),
+    date: formattedDate,
+    isHot: !!item.isHot,
+    featured: !!item.featured,
+  };
+}
+
 export const newsService = {
   async getNewsCategories() {
     try {
@@ -20,23 +43,7 @@ export const newsService = {
         isFeatured: true,
         sorts: '-createdAt',
       });
-      return (data.items || []).map((item) => ({
-        id: item.id,
-        title: item.title,
-        slug: item.slug,
-        image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
-        content: item.content,
-        excerpt:
-          item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
-        category: item.categoryName || item.category?.name || item.category || 'Tin tức',
-        createdAt: item.publishedDate || item.createdAt || new Date(),
-        date: item.publishedDate
-          ? new Date(item.publishedDate).toLocaleDateString('vi-VN')
-          : item.date ||
-            (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất'),
-        isHot: !!item.isHot,
-        featured: !!item.featured,
-      }));
+      return (data.items || []).map((item) => mapNewsSummary(item));
     } catch {
       return [];
     }
@@ -45,23 +52,7 @@ export const newsService = {
   async getLatestNews() {
     try {
       const data = await newsRepository.getLatestNews();
-      return (data || []).map((item) => ({
-        id: item.id,
-        title: item.title,
-        slug: item.slug,
-        image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
-        content: item.content,
-        excerpt:
-          item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
-        category: item.categoryName || item.category?.name || item.category || 'Tin tức',
-        createdAt: item.publishedDate || item.createdAt || new Date(),
-        date: item.publishedDate
-          ? new Date(item.publishedDate).toLocaleDateString('vi-VN')
-          : item.date ||
-            (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất'),
-        isHot: !!item.isHot,
-        featured: !!item.featured,
-      }));
+      return (data || []).map((item) => mapNewsSummary(item));
     } catch {
       return [];
     }
@@ -70,23 +61,7 @@ export const newsService = {
   async getRelatedNews(slug) {
     try {
       const data = await newsRepository.getRelatedNews(slug);
-      return (data || []).map((item) => ({
-        id: item.id,
-        title: item.title,
-        slug: item.slug,
-        image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
-        content: item.content,
-        excerpt:
-          item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
-        category: item.categoryName || item.category?.name || item.category || 'Tin tức',
-        createdAt: item.publishedDate || item.createdAt || new Date(),
-        date: item.publishedDate
-          ? new Date(item.publishedDate).toLocaleDateString('vi-VN')
-          : item.date ||
-            (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất'),
-        isHot: !!item.isHot,
-        featured: !!item.featured,
-      }));
+      return (data || []).map((item) => mapNewsSummary(item));
     } catch {
       return [];
     }
@@ -100,24 +75,8 @@ export const newsService = {
         sorts: '-createdAt',
         ...params,
       });
-      const ret = {
-        data: (data.items || []).map((item) => ({
-          id: item.id,
-          title: item.title,
-          slug: item.slug,
-          image: getImageUrl(item.coverImageUrl || item.image || item.thumbnail),
-          content: item.content || '',
-          excerpt:
-            item.metaDescription || item.excerpt || item.shortDescription || item.description || '',
-          category: item.categoryName || item.category?.name || item.category || 'Tin tức',
-          createdAt: item.publishedDate || item.createdAt || new Date(),
-          date: item.publishedDate
-            ? new Date(item.publishedDate).toLocaleDateString('vi-VN')
-            : item.date ||
-              (item.createdAt ? new Date(item.createdAt).toLocaleDateString('vi-VN') : 'Mới nhất'),
-          isHot: !!item.isHot,
-          featured: !!item.featured,
-        })),
+      return {
+        data: (data.items || []).map((item) => mapNewsSummary(item, '')),
         pagination: {
           totalCount: data.totalCount,
           totalPages: data.totalPages,
@@ -125,7 +84,6 @@ export const newsService = {
           pageSize: data.pageSize,
         },
       };
-      return ret;
     } catch {
       return { data: [], pagination: {} };
     }

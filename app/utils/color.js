@@ -1,25 +1,40 @@
+const TWO_TONE_COLOR_RULES = [
+  { keywords: ['đỏ', 'đen'], colors: ['#ef4444', '#111827'] },
+  { keywords: ['đỏ', 'trắng'], colors: ['#ef4444', '#ffffff'] },
+  { keywords: ['xanh', 'đen', 'dương'], colors: ['#1d4ed8', '#111827'] },
+  { keywords: ['xanh', 'đen', 'lá'], colors: ['#10b981', '#111827'] },
+  { keywords: ['xanh', 'đen', 'ngọc'], colors: ['#10b981', '#111827'] },
+  { keywords: ['xanh', 'đen'], colors: ['#3b82f6', '#111827'] },
+  { keywords: ['trắng', 'đen'], colors: ['#ffffff', '#111827'] },
+  { keywords: ['bạc', 'đen'], colors: ['#9ca3af', '#111827'] },
+  { keywords: ['xám', 'đen'], colors: ['#6b7280', '#111827'] },
+];
+
+const SINGLE_COLOR_RULES = [
+  { keywords: ['đỏ'], color: '#ef4444' },
+  { keywords: ['đen'], color: '#111827' },
+  { keywords: ['trắng'], color: '#ffffff' },
+  { keywords: ['xanh dương'], color: '#1d4ed8' },
+  { keywords: ['xanh lá', 'xanh ngọc'], color: '#10b981' },
+  { keywords: ['vàng'], color: '#f59e0b' },
+  { keywords: ['bạc'], color: '#9ca3af' },
+  { keywords: ['xám'], color: '#6b7280' },
+  { keywords: ['cam'], color: '#f97316' },
+  { keywords: ['nâu'], color: '#78350f' },
+];
+
+const DEFAULT_SWATCH_COLOR = '#e5e7eb';
+
 export const getColorBackground = (label) => {
-  const lower = String(label).toLowerCase();
-  
-  if (lower.includes('đỏ') && lower.includes('đen')) return 'linear-gradient(135deg, #ef4444 50%, #111827 50%)';
-  if (lower.includes('đỏ') && lower.includes('trắng')) return 'linear-gradient(135deg, #ef4444 50%, #ffffff 50%)';
-  if (lower.includes('xanh') && lower.includes('đen') && lower.includes('dương')) return 'linear-gradient(135deg, #1d4ed8 50%, #111827 50%)';
-  if (lower.includes('xanh') && lower.includes('đen') && (lower.includes('lá') || lower.includes('ngọc'))) return 'linear-gradient(135deg, #10b981 50%, #111827 50%)';
-  if (lower.includes('xanh') && lower.includes('đen')) return 'linear-gradient(135deg, #3b82f6 50%, #111827 50%)';
-  if (lower.includes('trắng') && lower.includes('đen')) return 'linear-gradient(135deg, #ffffff 50%, #111827 50%)';
-  if (lower.includes('bạc') && lower.includes('đen')) return 'linear-gradient(135deg, #9ca3af 50%, #111827 50%)';
-  if (lower.includes('xám') && lower.includes('đen')) return 'linear-gradient(135deg, #6b7280 50%, #111827 50%)';
-  
-  if (lower.includes('đỏ')) return '#ef4444';
-  if (lower.includes('đen')) return '#111827';
-  if (lower.includes('trắng')) return '#ffffff';
-  if (lower.includes('xanh dương')) return '#1d4ed8';
-  if (lower.includes('xanh lá') || lower.includes('xanh ngọc')) return '#10b981';
-  if (lower.includes('vàng')) return '#f59e0b';
-  if (lower.includes('bạc')) return '#9ca3af';
-  if (lower.includes('xám')) return '#6b7280';
-  if (lower.includes('cam')) return '#f97316';
-  if (lower.includes('nâu')) return '#78350f';
-  
-  return '#e5e7eb';
+  const lower = String(label ?? '').toLowerCase();
+
+  const twoTone = TWO_TONE_COLOR_RULES.find((rule) =>
+    rule.keywords.every((kw) => lower.includes(kw))
+  );
+  if (twoTone) {
+    return `linear-gradient(135deg, ${twoTone.colors[0]} 50%, ${twoTone.colors[1]} 50%)`;
+  }
+
+  const single = SINGLE_COLOR_RULES.find((rule) => rule.keywords.some((kw) => lower.includes(kw)));
+  return single ? single.color : DEFAULT_SWATCH_COLOR;
 };

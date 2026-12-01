@@ -11,8 +11,7 @@ export const useAppStore = defineStore('app', {
     async fetchAppContent() {
       this.isLoading = true;
       try {
-        const data = await appService.getAppContent();
-        this.appContent = JSON.parse(JSON.stringify(data));
+        this.appContent = await appService.getAppContent();
       } catch {
       } finally {
         this.isLoading = false;

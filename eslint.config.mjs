@@ -2,7 +2,7 @@ import withNuxt from './.nuxt/eslint.config.mjs';
 
 export default withNuxt([
   {
-    ignores: ['**/*.md', '.cursor/**', '.gemini/**', 'RULES.md'],
+    ignores: ['**/*.md', '.cursor/**', '.gemini/**'],
   },
   {
     rules: {

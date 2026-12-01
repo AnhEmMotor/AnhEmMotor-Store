@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { useAuthStore } from './auth.store';
+import { extractApiErrorMessage } from '@/utils/api-error';
 
 export const useRegisterStore = defineStore('register', () => {
   const formData = ref({
@@ -67,11 +68,9 @@ export const useRegisterStore = defineStore('register', () => {
       router.push('/login');
       return true;
     } catch (error) {
-      const errorMessage =
-        error.response?.data?.message ||
-        error.response?.data?.errors?.[0]?.message ||
-        'Đã xảy ra lỗi trong quá trình đăng ký. Vui lòng thử lại.';
-      instance.$toast.error(errorMessage);
+      instance.$toast.error(
+        extractApiErrorMessage(error, 'Đã xảy ra lỗi trong quá trình đăng ký. Vui lòng thử lại.')
+      );
       return false;
     } finally {
       isLoading.value = false;

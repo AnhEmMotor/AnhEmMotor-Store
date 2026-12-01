@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { extractApiErrorMessage } from '@/utils/api-error';
 
 const instance = useNuxtApp();
 const identifier = ref('');
@@ -37,8 +38,7 @@ async function handleLogin() {
     const redirect = route.query.redirect || '/';
     router.push(redirect);
   } catch (error) {
-    const errorMessage = error.response?.data?.message || 'Email hoặc mật khẩu không đúng!';
-    instance.$toast.error(errorMessage);
+    instance.$toast.error(extractApiErrorMessage(error, 'Email hoặc mật khẩu không đúng!'));
   } finally {
     if (!authStore.isLoggedIn) {
       isLoading.value = false;

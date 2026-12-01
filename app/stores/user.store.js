@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useAuthStore } from './auth.store';
 import { userService } from '@/services/user.service';
 import { userMapper } from '@/mappers/user.mapper';
+import { extractApiErrorMessage } from '@/utils/api-error';
 
 export const useUserStore = defineStore('user', () => {
   const service = userService;
@@ -46,10 +47,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (error) {
       return {
         success: false,
-        error:
-          error.response?.data?.message ||
-          error.response?.data?.errors?.[0]?.message ||
-          'Có lỗi xảy ra khi cập nhật hồ sơ',
+        error: extractApiErrorMessage(error, 'Có lỗi xảy ra khi cập nhật hồ sơ'),
       };
     } finally {
       isLoading.value = false;
@@ -68,7 +66,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (error) {
       return {
         success: false,
-        error: error.response?.data?.message || 'Lỗi khi cập nhật ảnh đại diện',
+        error: extractApiErrorMessage(error, 'Lỗi khi cập nhật ảnh đại diện'),
       };
     } finally {
       isUploadingAvatar.value = false;
@@ -123,10 +121,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (error) {
       return {
         success: false,
-        error:
-          error.response?.data?.message ||
-          error.response?.data?.errors?.[0]?.message ||
-          'Mật khẩu không chính xác hoặc không đủ điều kiện',
+        error: extractApiErrorMessage(error, 'Mật khẩu không chính xác hoặc không đủ điều kiện'),
       };
     } finally {
       isLoading.value = false;

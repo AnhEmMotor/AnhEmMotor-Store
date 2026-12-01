@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useOrderStore } from '~/stores/order.store';
+import { extractApiErrorMessage } from '@/utils/api-error';
 
 const route = useRoute();
 const orderStore = useOrderStore();
@@ -42,11 +43,7 @@ async function retryPayment() {
     }
     window.location.href = url;
   } catch (error) {
-    retryError.value =
-      error.response?.data?.errors?.[0]?.message ||
-      error.response?.data?.message ||
-      error.message ||
-      `Không thể mở ${paymentMethod.value}.`;
+    retryError.value = extractApiErrorMessage(error, `Không thể mở ${paymentMethod.value}.`);
   } finally {
     isRetrying.value = false;
   }
@@ -112,4 +109,3 @@ useSeoMeta({
     </div>
   </main>
 </template>
-

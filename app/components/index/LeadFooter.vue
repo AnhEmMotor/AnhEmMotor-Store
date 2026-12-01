@@ -2,15 +2,15 @@
 import { ref, reactive } from 'vue';
 import { toast } from 'vue3-toastify';
 
+import BaseInput from '../ui/BaseInput.vue';
+import LeadFeatureItem from '../ui/LeadFeatureItem.vue';
+import 'vue3-toastify/dist/index.css';
+
 const homeStore = useHomeStore();
 const contactStore = useContactStore();
 const bikeModels = computed(() =>
   homeStore.featuredProducts.map((product) => product.name).filter(Boolean)
 );
-
-import BaseInput from '../ui/BaseInput.vue';
-import LeadFeatureItem from '../ui/LeadFeatureItem.vue';
-import 'vue3-toastify/dist/index.css';
 
 const leadForm = reactive({
   fullName: '',

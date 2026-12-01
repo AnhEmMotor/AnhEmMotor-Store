@@ -12,8 +12,7 @@ export const useAboutStore = defineStore('about', {
     async fetchAboutContent() {
       this.isLoading = true;
       try {
-        const data = await aboutService.getAboutContent();
-        this.aboutContent = JSON.parse(JSON.stringify(data));
+        this.aboutContent = await aboutService.getAboutContent();
       } catch {
       } finally {
         this.isLoading = false;
@@ -22,8 +21,7 @@ export const useAboutStore = defineStore('about', {
 
     async fetchLocations() {
       try {
-        const data = await aboutService.getLocations();
-        this.locations = JSON.parse(JSON.stringify(data));
+        this.locations = await aboutService.getLocations();
       } catch {}
     },
   },
