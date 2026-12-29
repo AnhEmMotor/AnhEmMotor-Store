@@ -33,7 +33,7 @@ export const productService = {
     try {
       const data = await productRepository.getBrands(params);
       return {
-        items: data?.items || (Array.isArray(data) ? data : []),
+        items: Array.isArray(data) ? data : data?.data || data?.items || [],
         totalPages: data?.totalPages ?? 1,
       };
     } catch {
@@ -53,8 +53,7 @@ export const productService = {
   async trackView(productId, dwellTimeMs, visitorKey) {
     try {
       await productRepository.trackView(productId, dwellTimeMs, visitorKey);
-    } catch {
-    }
+    } catch {}
   },
 };
 

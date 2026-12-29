@@ -10,7 +10,7 @@ export const productRepository = {
 
   async getProductDetail(slug) {
     const axios = useAxios();
-    const response = await axios.get(`${PRODUCT_ENDPOINTS.DETAIL}/${slug}`);
+    const response = await axios.get(PRODUCT_ENDPOINTS.DETAIL, { params: { slug } });
     return response.data;
   },
 
@@ -44,7 +44,7 @@ export const productRepository = {
       ? config.internalApiUrlForServer
       : config.public.apiUrlForBrowserClient;
     const authStore = useAuthStore();
-    await fetch(`${baseURL}${PRODUCT_ENDPOINTS.TRACK_VIEW(productId)}`, {
+    await fetch(`${baseURL}${PRODUCT_ENDPOINTS.TRACK_VIEW}?id=${encodeURIComponent(productId)}`, {
       method: 'POST',
       keepalive: true,
       headers: {

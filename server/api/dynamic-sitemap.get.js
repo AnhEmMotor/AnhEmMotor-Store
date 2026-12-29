@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   if (!apiUrl) return [];
 
   try {
-    const response = await $fetch(`${apiUrl}/api/v1/Product/sitemap-slugs`, {
+    const response = await $fetch(`${apiUrl}/Product/GetSitemapSlugs`, {
       headers: {
         'X-Forwarded-For': '127.0.0.1',
       },

@@ -1,6 +1,6 @@
 export default (axios) => ({
   async getPublicConfig() {
-    const response = await axios.get('/api/v1/analytics/public-config');
+    const response = await axios.get('/GoogleAnalytics/GetPublicConfig');
     return response.data;
   },
 });

@@ -1,7 +1,7 @@
 export const storeChatRepository = {
   async createOrRestoreSession(visitorKey, previousSessionId) {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/store-chat/sessions', {
+    const response = await axios.post('/StoreChat/CreateOrRestoreSession', {
       visitorKey,
       previousSessionId,
     });
@@ -10,30 +10,39 @@ export const storeChatRepository = {
 
   async getHistory(sessionId) {
     const axios = useAxios();
-    const response = await axios.get(`/api/v1/store-chat/sessions/${sessionId}/history`);
+    const response = await axios.get('/StoreChat/GetHistory', {
+      params: { id: sessionId },
+    });
     return response.data;
   },
 
   async linkToCustomer(sessionId) {
     const axios = useAxios();
-    await axios.post(`/api/v1/store-chat/sessions/${sessionId}/link-customer`);
+    await axios.post('/StoreChat/LinkToCustomer', null, {
+      params: { id: sessionId },
+    });
   },
 
   async requestHandoff(sessionId) {
     const axios = useAxios();
     const response = await axios.post(
-      `/api/v1/store-chat/sessions/${sessionId}/request-handoff`,
-      {}
+      '/StoreChat/RequestHandoff',
+      {},
+      { params: { id: sessionId } }
     );
     return response.data;
   },
 
   async setContactInfo(sessionId, contactName, contactPhone) {
     const axios = useAxios();
-    const response = await axios.post(`/api/v1/store-chat/sessions/${sessionId}/contact-info`, {
-      contactName,
-      contactPhone,
-    });
+    const response = await axios.post(
+      '/StoreChat/SetContactInfo',
+      {
+        contactName,
+        contactPhone,
+      },
+      { params: { id: sessionId } }
+    );
     return response.data;
   },
 };

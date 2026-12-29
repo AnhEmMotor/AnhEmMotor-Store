@@ -32,6 +32,7 @@ export const useAxios = () => {
 
   const axiosInstance = axios.create({
     baseURL,
+    timeout: 15000,
     withCredentials: true,
     headers: {
       'Content-Type': 'application/json',
@@ -84,10 +85,10 @@ export const useAxios = () => {
 
       if (error.response?.status === 401 && !originalRequest._retry && authStore.accessToken) {
         if (
-          originalRequest.url?.includes('/api/v1/auth/refresh-token') ||
-          originalRequest.url?.includes('/api/v1/auth/login')
+          originalRequest.url?.includes('/Auth/RefreshToken') ||
+          originalRequest.url?.includes('/Auth/Login')
         ) {
-          if (originalRequest.url?.includes('/api/v1/auth/refresh-token')) {
+          if (originalRequest.url?.includes('/Auth/RefreshToken')) {
             await authStore.logout(false);
           }
           return Promise.reject(error);

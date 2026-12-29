@@ -1,6 +1,6 @@
 import { getImageUrl, getBrandLogo } from '~/utils/image';
 
-const apiMediaPathPrefix = '/api/v1/mediafile/view-image/';
+const apiMediaPathPrefix = '/mediafile/viewimagewithresize';
 
 const normalizeBannerImagePath = (path) => {
   if (!path || typeof path !== 'string' || !/^https?:\/\//i.test(path)) {

@@ -1,13 +1,8 @@
 export const homeRepository = {
   async getBrands() {
     const axios = useAxios();
-    const { data } = await axios.get('/api/v1/Brand', {
-      params: {
-        pageSize: 10,
-        sorts: 'name',
-      },
-    });
-    return data.items || [];
+    const { data } = await axios.get('/Brand/GetListByFullParam');
+    return Array.isArray(data) ? data : data?.data || data?.items || [];
   },
 
   async getHeroStats() {
@@ -24,10 +19,10 @@ export const homeRepository = {
 
   async getFeaturedProducts() {
     const axios = useAxios();
-    const { data } = await axios.get('/api/v1/Product', {
+    const { data } = await axios.get('/Product/GetProducts', {
       params: {
-        pageSize: 8,
-        sorts: '-createdAt',
+        PageSize: 8,
+        Sorts: '-createdAt',
       },
     });
     return data.items || [];
@@ -35,10 +30,9 @@ export const homeRepository = {
 
   async getBanners(placement) {
     const axios = useAxios();
-    const url = placement
-      ? `/api/v1/banners/store?placement=${placement}`
-      : '/api/v1/banners/store';
-    const { data } = await axios.get(url);
-    return Array.isArray(data) ? data : data.data || [];
+    const { data } = await axios.get('/Banner/GetListByFullParam', {
+      params: placement ? { Placement: placement } : undefined,
+    });
+    return Array.isArray(data) ? data : data?.data || [];
   },
 };

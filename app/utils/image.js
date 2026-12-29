@@ -1,5 +1,5 @@
 const PLACEHOLDER_PRODUCT_IMAGE = '/assets/image/placeholder-product.webp';
-const MEDIA_VIEW_PREFIX = 'api/v1/MediaFile/view-image/';
+const MEDIA_VIEW_PREFIX = 'MediaFile/ViewImageWithResize';
 
 const BRAND_LOGO_MAP = [
   ['honda', '/assets/image/index/brand/honda.webp'],
@@ -42,7 +42,7 @@ export const getImageUrl = (path) => {
     return `${baseURL}/${cleanPath}`;
   }
 
-  return `${baseURL}/${MEDIA_VIEW_PREFIX}${cleanPath}`;
+  return `${baseURL}/${MEDIA_VIEW_PREFIX}?storagePath=${encodeURIComponent(cleanPath)}`;
 };
 
 export const getBrandLogo = (brandName) => {

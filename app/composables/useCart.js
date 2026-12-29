@@ -84,7 +84,7 @@ export function useCart() {
     queryFn: async () => {
       const ids = variantIds.value;
       if (ids.length === 0) return [];
-      const { data } = await axios.post('/api/v1/Product/variants-cart-details-batch', ids);
+      const { data } = await axios.post('/Product/GetVariantCartDetailsBatch', ids);
       return data;
     },
     enabled: computed(() => !!variantIds.value.length),

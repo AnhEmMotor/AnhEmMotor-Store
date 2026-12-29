@@ -136,7 +136,7 @@ export const recruitmentRepository = {
 
   submitApplication: async (payload) => {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/Contacts/job-application', {
+    const response = await axios.post('/Contacts/CreateJobApplication', {
       request: {
         fullName: payload.name,
         email: payload.email,
@@ -158,11 +158,11 @@ export const recruitmentRepository = {
     const axios = useAxios();
     const formData = new FormData();
     formData.append('file', file);
-    const response = await axios.post('/api/v1/Contacts/upload-cv', formData, {
+    const response = await axios.post('/Contacts/UploadCv', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
-    return response.data; // Giả sử response.data là chuỗi URL hoặc chứa URL
+    return response.data;
   },
 };

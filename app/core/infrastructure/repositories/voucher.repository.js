@@ -1,18 +1,18 @@
 export const voucherRepository = {
   async getPersonal() {
     const axios = useAxios();
-    const response = await axios.get('/api/v1/client/vouchers/personal');
+    const response = await axios.get('/ClientVoucher/GetPersonalVouchers');
     return response.data?.value || response.data || [];
   },
 
   async getByCode(code) {
     const axios = useAxios();
-    const response = await axios.get(`/api/v1/voucher/code/${code}`);
+    const response = await axios.get('/Voucher/GetVoucherByCode', { params: { code } });
     return response.data?.data || response.data;
   },
   async validate(voucherId, outputId, orderTotal) {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/voucher/validate', {
+    const response = await axios.post('/Voucher/ValidateVoucher', {
       voucherId,
       outputId,
       orderTotal,
@@ -21,7 +21,7 @@ export const voucherRepository = {
   },
   async apply(voucherId, outputId) {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/voucher/apply', {
+    const response = await axios.post('/Voucher/ApplyVoucher', {
       voucherId,
       outputId,
     });
@@ -29,7 +29,9 @@ export const voucherRepository = {
   },
   async remove(orderVoucherId) {
     const axios = useAxios();
-    const response = await axios.delete(`/api/v1/voucher/apply/${orderVoucherId}`);
+    const response = await axios.delete('/Voucher/RemoveVoucher', {
+      params: { orderVoucherId },
+    });
     return response.data?.data || response.data;
   },
 };

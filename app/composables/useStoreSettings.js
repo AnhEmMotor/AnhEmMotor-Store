@@ -12,7 +12,7 @@ export function useStoreSettings() {
   const { data, isPending, error, refetch } = useQuery({
     queryKey: ['store-settings'],
     queryFn: async () => {
-      const { data } = await axios.get('/api/v1/Setting/store');
+      const { data } = await axios.get('/Setting/GetStoreSettings');
       return data || {};
     },
     staleTime: 1000 * 60 * 10,

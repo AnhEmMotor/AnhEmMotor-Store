@@ -1,7 +1,7 @@
 export const maintenanceRepository = {
   async getPersonalRepairs() {
     const axios = useAxios();
-    const response = await axios.get('/api/v1/client/repairs/personal', {
+    const response = await axios.get('/ClientRepair/GetPersonalRepairs', {
       params: { page: 1, pageSize: 100, sorts: '-MaintenanceDate' },
     });
     const data = response.data;

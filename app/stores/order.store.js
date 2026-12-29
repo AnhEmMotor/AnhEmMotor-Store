@@ -72,7 +72,7 @@ export const useOrderStore = defineStore('order', () => {
     isCalculatingShipping.value = true;
     try {
       const axios = useAxios();
-      const res = await axios.post('/api/v1/logistics/calculate-fee', {
+      const res = await axios.post('/Logistics/CalculateFee', {
         provinceId: Number(shippingInfo.value.provinceId),
         wardId: String(shippingInfo.value.wardCode),
         items: cartDetails.map((item) => ({
@@ -99,7 +99,7 @@ export const useOrderStore = defineStore('order', () => {
         service.getStatusMap(),
         service.getCancellableStatuses(),
         axios
-          .get('/api/v1/SalesOrders/locked-statuses')
+          .get('/SalesOrders/GetLockedStatuses')
           .then((r) => r.data)
           .catch(() => null),
       ]);
@@ -364,13 +364,13 @@ export const useOrderStore = defineStore('order', () => {
 
   const fetchProvinces = async () => {
     const axios = useAxios();
-    const response = await axios.get('/api/v1/SalesOrders/provinces');
+    const response = await axios.get('/SalesOrders/GetProvinces');
     return Array.isArray(response.data) ? response.data : [];
   };
 
   const fetchWards = async (provinceId) => {
     const axios = useAxios();
-    const response = await axios.get(`/api/v1/SalesOrders/wards/${provinceId}`);
+    const response = await axios.get('/SalesOrders/GetWards', { params: { provinceId } });
     return Array.isArray(response.data) ? response.data : [];
   };
 

@@ -19,9 +19,9 @@ export const useAssetUrl = (path) => {
   let cleanPath = path.replace(/\\/g, '/');
   cleanPath = cleanPath.startsWith('/') ? cleanPath.substring(1) : cleanPath;
 
-  if (cleanPath.startsWith('api/v1/MediaFile/view-image/')) {
+  if (cleanPath.startsWith('MediaFile/ViewImageWithResize')) {
     return `${baseUrl}/${cleanPath}`;
   }
 
-  return `${baseUrl}/api/v1/MediaFile/view-image/${cleanPath}`;
+  return `${baseUrl}/MediaFile/ViewImageWithResize?storagePath=${encodeURIComponent(cleanPath)}`;
 };

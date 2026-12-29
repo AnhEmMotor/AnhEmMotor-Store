@@ -1,4 +1,4 @@
-const API_PUBLIC_CONFIG = '/api/v1/analytics/public-config';
+const API_PUBLIC_CONFIG = '/GoogleAnalytics/GetPublicConfig';
 
 function injectGtag(measurementId) {
   if (window.__ga4Initialized) return;

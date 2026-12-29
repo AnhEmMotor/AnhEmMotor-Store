@@ -15,7 +15,7 @@ export const newsRepository = {
 
   async getNewsDetail(slug) {
     const axios = useAxios();
-    const response = await axios.get(`${NEWS_ENDPOINTS.DETAIL}/${slug}`);
+    const response = await axios.get(NEWS_ENDPOINTS.DETAIL, { params: { slug } });
     return response.data;
   },
 
@@ -27,7 +27,7 @@ export const newsRepository = {
 
   async getRelatedNews(slug) {
     const axios = useAxios();
-    const response = await axios.get(`${NEWS_ENDPOINTS.PUBLIC_LIST}/${slug}/related`);
+    const response = await axios.get(NEWS_ENDPOINTS.RELATED, { params: { slug } });
     return response.data;
   },
 

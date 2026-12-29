@@ -1,9 +1,11 @@
 <script setup>
 const homeStore = useHomeStore();
-
 const newsStore = useNewsStore();
 
-await Promise.all([homeStore.fetchHomeData(), newsStore.fetchFeaturedNews()]);
+await useAsyncData('home-page-data', async () => {
+  await Promise.all([homeStore.fetchHomeData(), newsStore.fetchFeaturedNews()]);
+  return true;
+});
 
 useSeoMeta({
   title: 'Trang chủ',
@@ -48,4 +50,3 @@ useHead({
   color: #0f172a;
 }
 </style>
-

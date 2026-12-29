@@ -32,7 +32,7 @@ export const contactRepository = {
         content: contactData.message,
       },
     };
-    const response = await axios.post('/api/v1/Contacts/support-request', payload);
+    const response = await axios.post('/Contacts/CreateSupportRequest', payload);
     return {
       success: true,
       id: response.data.id,
@@ -42,18 +42,22 @@ export const contactRepository = {
   },
   async getSupportTracking(id, trackingToken) {
     const axios = useAxios();
-    const response = await axios.get(`/api/v1/Contacts/support-request/${id}/tracking`, {
-      params: { token: trackingToken },
+    const response = await axios.get('/Contacts/GetSupportRequestTracking', {
+      params: { id, token: trackingToken },
     });
     return response.data;
   },
   async rateSupportEmployee(id, trackingToken, rating, comment) {
     const axios = useAxios();
-    await axios.post(`/api/v1/Contacts/support-request/${id}/customer-rating`, {
-      trackingToken,
-      rating,
-      comment,
-    });
+    await axios.post(
+      '/Contacts/RateSupportEmployee',
+      {
+        trackingToken,
+        rating,
+        comment,
+      },
+      { params: { id } }
+    );
     return true;
   },
 };

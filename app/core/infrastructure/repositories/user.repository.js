@@ -1,25 +1,25 @@
 export const userRepository = {
   async getUserProfile() {
     const axios = useAxios();
-    const response = await axios.get('/api/v1/User/me');
+    const response = await axios.get('/User/GetCurrentUser');
     return response.data;
   },
 
   async updateProfile(profileData) {
     const axios = useAxios();
-    const response = await axios.put('/api/v1/User/me', profileData);
+    const response = await axios.put('/User/UpdateCurrentUser', profileData);
     return response.data;
   },
 
   async changePassword(passwordData) {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/User/change-password', passwordData);
+    const response = await axios.post('/User/ChangePasswordCurrentUser', passwordData);
     return response.data;
   },
 
   async updateAvatar(avatarData) {
     const axios = useAxios();
-    const response = await axios.post('/api/v1/User/avatar', avatarData, {
+    const response = await axios.post('/User/UploadAvatar', avatarData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return response.data;

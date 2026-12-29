@@ -2,16 +2,14 @@ export const useCommentService = () => {
   const api = useAxios();
 
   const getComments = async (articleType, articleSlug) => {
-    let url = '/api/v1/news-comments/public?';
-    if (articleType) url += `articleType=${articleType}&`;
-    if (articleSlug) url += `articleSlug=${articleSlug}`;
-
-    const response = await api.get(url);
+    const response = await api.get('/NewsComments/GetPublicComments', {
+      params: { articleType, articleSlug },
+    });
     return response?.data || response;
   };
 
   const createComment = async (data) => {
-    const response = await api.post('/api/v1/news-comments/public', data);
+    const response = await api.post('/NewsComments/CreatePublicComment', data);
     return response?.data || response;
   };
 

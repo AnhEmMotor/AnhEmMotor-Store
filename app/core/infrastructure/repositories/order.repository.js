@@ -8,7 +8,7 @@ export const orderRepository = {
   },
   async getOrderDetail(id) {
     const axios = useAxios();
-    const response = await axios.get(ORDER_ENDPOINTS.DETAIL(id));
+    const response = await axios.get(ORDER_ENDPOINTS.DETAIL, { params: { id } });
     return response.data;
   },
   async getMyPurchases(params) {
@@ -28,22 +28,24 @@ export const orderRepository = {
   },
   async cancelOrder(orderId) {
     const axios = useAxios();
-    const response = await axios.patch(ORDER_ENDPOINTS.CANCEL(orderId));
+    const response = await axios.patch(ORDER_ENDPOINTS.CANCEL, null, { params: { id: orderId } });
     return response.data;
   },
   async updateOrder(orderId, payload) {
     const axios = useAxios();
-    const response = await axios.put(ORDER_ENDPOINTS.UPDATE(orderId), payload);
+    const response = await axios.put(ORDER_ENDPOINTS.UPDATE, payload, { params: { id: orderId } });
     return response.data;
   },
   async updateCompanyInvoice(orderId, payload) {
     const axios = useAxios();
-    const response = await axios.patch(ORDER_ENDPOINTS.COMPANY_INVOICE(orderId), payload);
+    const response = await axios.patch(ORDER_ENDPOINTS.COMPANY_INVOICE, payload, {
+      params: { id: orderId },
+    });
     return response.data;
   },
   async getPaymentLink(orderId) {
     const axios = useAxios();
-    const response = await axios.get(ORDER_ENDPOINTS.PAYMENT_LINK(orderId));
+    const response = await axios.get(ORDER_ENDPOINTS.PAYMENT_LINK, { params: { orderId } });
     return response.data;
   },
   async getProvinces() {
@@ -53,7 +55,7 @@ export const orderRepository = {
   },
   async getWards(provinceId) {
     const axios = useAxios();
-    const response = await axios.get(ORDER_ENDPOINTS.WARDS(provinceId));
+    const response = await axios.get(ORDER_ENDPOINTS.WARDS, { params: { provinceId } });
     return response.data;
   },
 };

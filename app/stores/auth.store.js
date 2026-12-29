@@ -52,7 +52,7 @@ export const useAuthStore = defineStore('auth', () => {
     isLoggingOut = false;
     const axios = useAxios();
     try {
-      const { data } = await axios.post('/api/v1/auth/login', credentials);
+      const { data } = await axios.post('/Auth/Login', credentials);
 
       if (data && data.accessToken) {
         accessToken.value = data.accessToken;
@@ -81,7 +81,7 @@ export const useAuthStore = defineStore('auth', () => {
     isLoggingOut = false;
     const axios = useAxios();
     try {
-      const { data } = await axios.post('/api/v1/auth/google', { idToken });
+      const { data } = await axios.post('/Auth/GoogleLogin', { idToken });
 
       if (data && data.accessToken) {
         accessToken.value = data.accessToken;
@@ -108,7 +108,7 @@ export const useAuthStore = defineStore('auth', () => {
     isLoggingOut = false;
     const axios = useAxios();
     try {
-      const { data } = await axios.post('/api/v1/auth/facebook', {
+      const { data } = await axios.post('/Auth/FacebookLogin', {
         accessToken: accessTokenInput,
       });
 
@@ -136,7 +136,7 @@ export const useAuthStore = defineStore('auth', () => {
     status.value = 'pending';
     const axios = useAxios();
     try {
-      const { data } = await axios.post('/api/v1/auth/register', userInfo);
+      const { data } = await axios.post('/Auth/Register', userInfo);
 
       status.value = 'success';
       return { data };
@@ -154,7 +154,7 @@ export const useAuthStore = defineStore('auth', () => {
     if (!token) return;
 
     abortController = new AbortController();
-    const sseUrl = `${config.public.apiUrlForBrowserClient}/api/v1/user/me`;
+    const sseUrl = `${config.public.apiUrlForBrowserClient}/User/GetCurrentUser`;
 
     sseStatus.value = 'connecting';
 
@@ -300,7 +300,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const axios = useAxios();
-    axios.post('/api/v1/auth/logout').catch(() => {});
+    axios.post('/Auth/Logout').catch(() => {});
 
     setTimeout(() => {
       isLoggingOut = false;
@@ -324,7 +324,7 @@ export const useAuthStore = defineStore('auth', () => {
       const serverBaseUrl = import.meta.server
         ? config.internalApiUrlForServer
         : config.public.apiUrlForBrowserClient;
-      const userData = await $fetch('/api/v1/user/me', {
+      const userData = await $fetch('/User/GetCurrentUser', {
         baseURL: serverBaseUrl,
         method: 'GET',
         headers: headers,
@@ -381,7 +381,7 @@ export const useAuthStore = defineStore('auth', () => {
         headers.Cookie = `refreshToken=${refreshTokenCookie}`;
       }
 
-      const response = await $fetch.raw(`${backendUrl}/api/v1/auth/refresh-token`, {
+      const response = await $fetch.raw(`${backendUrl}/Auth/RefreshToken`, {
         method: 'POST',
         headers: headers,
         credentials: 'include',
@@ -442,7 +442,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       if (axiosClient) {
-        await axiosClient.post('/api/v1/auth/logout');
+        await axiosClient.post('/Auth/Logout');
       }
     } catch {
     } finally {
@@ -560,7 +560,7 @@ export const useAuthStore = defineStore('auth', () => {
         (import.meta.server
           ? config.internalApiUrlForServer
           : config.public.apiUrlForBrowserClient) || '';
-      return await $fetch(`${backendUrl}/api/v1/auth/external-config`, {
+      return await $fetch(`${backendUrl}/Auth/GetExternalAuthConfig`, {
         method: 'GET',
       });
     },
